@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Custom elegant palette variables for Immersive UI */
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-emerald-500: #10b981;
+  --color-emerald-400: #34d399;
+  --color-amber-400: #fbbf24;
+  --color-amber-300: #fcd34d;
+  --color-amber-200: #fde68a;
+  --color-cream-50: #020617; /* Re-map to fit immersive dark theme naturally */
+  --color-cream-100: #0f172a;
+  --color-cream-200: #1e293b;
+  --color-emerald-950: #020617;
+  --color-emerald-900: #052e16;
+  --color-emerald-800: #064e3b;
+}
+
+body {
+  background-color: #020617;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1), color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global immersive styles: completely remove all visible scrollbars and touch scroll rails */
+* {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Starry glow animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+.glow-ambient-radial {
+  animation: pulseGlow 10s infinite ease-in-out;
+}
+
+/* --- Gen-Z Clean Light Mode Tints & Grid Patterns --- */
+body.light-theme {
+  background-color: #fbf9f4 !important;
+  /* Stylish dotted-grid mesh background representing active tech-minds */
+  background-image: 
+    radial-gradient(rgba(16, 185, 129, 0.04) 1.5px, transparent 1.5px), 
+    radial-gradient(rgba(245, 158, 11, 0.04) 1.5px, transparent 1.5px) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0, 12px 12px !important;
+  color: #0f172a !important;
+}
+
+body.light-theme .glow-ambient-radial {
+  opacity: 0.28 !important;
+  mix-blend-mode: soft-light !important;
+}
+
+/* Bento-Grid rounded containers, cards, and adaptive panels */
+body.light-theme .bg-slate-950,
+body.light-theme .bg-slate-905,
+body.light-theme .bg-slate-955,
+body.light-theme .bg-slate-900,
+body.light-theme .bg-slate-950\/40,
+body.light-theme .bg-slate-900\/30,
+body.light-theme .bg-slate-955\/40,
+body.light-theme .bg-slate-950\/45,
+body.light-theme .bg-slate-950\/60,
+body.light-theme .bg-slate-950\/80,
+body.light-theme .bg-slate-950\/85,
+body.light-theme .bg-slate-900\/20,
+body.light-theme .bg-slate-900\/40,
+body.light-theme .bg-slate-900\/60,
+body.light-theme .bg-slate-900\/80,
+body.light-theme .bg-slate-900\/90,
+body.light-theme header,
+body.light-theme footer,
+body.light-theme section {
+  background-color: rgba(255, 255, 255, 0.93) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  border-radius: 24px !important;
+  box-shadow: 
+    0 10px 30px -10px rgba(51, 65, 85, 0.04), 
+    0 1px 3px rgba(51, 65, 85, 0.01), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(16px) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Gen-Z dynamic cards highlight translation feedback */
+body.light-theme .bg-slate-950:hover,
+body.light-theme section:hover {
+  transform: translateY(-3px) scale(1.002) !important;
+  box-shadow: 
+    0 20px 40px -15px rgba(15, 23, 42, 0.07), 
+    0 4px 12px -2px rgba(15, 23, 42, 0.02) !important;
+  border-color: rgba(200, 205, 215, 0.9) !important;
+}
+
+/* Inside of bento quick menu grid items */
+body.light-theme .from-slate-900\/90.to-slate-950\/90 {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.98)) !important;
+  border-color: rgba(226, 232, 240, 0.95) !important;
+}
+
+/* Modals styling customization */
+body.light-theme .bg-slate-900.md\:border {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(203, 213, 225, 0.8) !important;
+  border-radius: 32px !important;
+  box-shadow: 0 25px 70px -15px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Typography elements custom light maps */
+body.light-theme .text-white,
+body.light-theme .text-slate-50,
+body.light-theme .text-slate-100,
+body.light-theme .text-slate-200 {
+  color: #0f172a !important;
+}
+
+body.light-theme .text-slate-300,
+body.light-theme .text-slate-400 {
+  color: #334155 !important;
+}
+
+body.light-theme .text-slate-550,
+body.light-theme .text-slate-500 {
+  color: #475569 !important;
+}
+
+/* Micro-Borders styling maps */
+body.light-theme .border-white\/5,
+body.light-theme .border-white\/10,
+body.light-theme .border-white\/20,
+body.light-theme .border-emerald-500\/10,
+body.light-theme .border-emerald-500\/20,
+body.light-theme .border-white\/\[0\.02\] {
+  border-color: rgba(226, 232, 240, 0.9) !important;
+}
+
+/* Analog clock visual details */
+body.light-theme .origin-bottom.bg-slate-200 {
+  background-color: #0f172a !important;
+}
+body.light-theme .origin-bottom.bg-slate-400 {
+  background-color: #64748b !important;
+}
+body.light-theme .bg-slate-950\/85 .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+}
+body.light-theme .bg-slate-950\/85 .bg-slate-500 {
+  background-color: #94a3b8 !important;
+}
+
+/* Clean rounded buttons inside cards and action selectors */
+body.light-theme .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  border-radius: 16px !important;
+}
+body.light-theme .bg-slate-800:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  transform: scale(1.02);
+}
+
+/* Segment controls and tabs layout override */
+body.light-theme .text-slate-950 {
+  color: #ffffff !important; /* Retain premium contrast for the active tabs content */
+}
+body.light-theme .bg-emerald-950\/40 {
+  background-color: rgba(16, 185, 129, 0.06) !important;
+  border-color: rgba(16, 185, 129, 0.15) !important;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ngelengne waktu sholat",
+  "description": "Aplikasi jadwal waktu sholat Istiwa (suryaniyah), alarm adzan, dan kalender tanggal Hijriyah offline-first.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
